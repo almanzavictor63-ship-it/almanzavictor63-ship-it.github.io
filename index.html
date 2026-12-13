@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="INKLOP case study — end-to-end financial business intelligence architecture, from operational data and Python ingestion to AWS, SQL, Power BI, DAX and executive reporting." />
+  <meta name="theme-color" content="#0a1427" />
+  <title>INKLOP — End-to-End Financial Business Intelligence Architecture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a href="#top" class="brand" aria-label="Go to top">
+      <span class="brand-mark">I</span>
+      <span class="brand-text">INKLOP <span>/ PROJECT 01</span></span>
+    </a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#overview">Overview</a>
+      <a href="#process">Process</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#dashboards">Dashboards</a>
+      <a href="#model">Model</a>
+      <a href="#measures">Measures</a>
+    </nav>
+    <div class="status-pill"><i></i> CASE STUDY</div>
+  </header>
+
+  <main id="top">
+    <section class="hero section-dark">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span></span> FINANCIAL TECHNOLOGY · BUSINESS INTELLIGENCE</div>
+        <h1>End-to-End Financial Business Intelligence Architecture<span>.</span></h1>
+        <p class="hero-lead">A documented case study of how INKLOP’s operational data was transformed into a connected financial and analytical reporting system — from ingestion rules and cloud storage to semantic modeling, DAX logic and executive dashboards.</p>
+        <div class="hero-actions">
+          <a href="#overview" class="button button-primary">Explore the case study <b>↘</b></a>
+          <a href="#dashboards" class="button button-secondary">See the reporting views</a>
+        </div>
+        <div class="hero-meta">
+          <div><span>PROJECT DOMAIN</span><strong>Financial BI & Data Engineering</strong></div>
+          <div><span>TOOLS</span><strong>Python, AWS, SQL, Power BI, DAX</strong></div>
+          <div><span>OUTPUT</span><strong>Executive dashboards & analytical model</strong></div>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="orbital orbital-one"></div>
+        <div class="orbital orbital-two"></div>
+        <div class="hero-glow"></div>
+        <canvas id="hero-canvas"></canvas>
+        <div class="hero-tag tag-top"><i></i> DATA FLOW / ACTIVE MODEL</div>
+        <div class="hero-tag tag-bottom">JESTER → PYTHON → AWS S3 → SQL → POWER BI</div>
+        <div class="chip chip-left">
+          <small>DATA LAYER</small>
+          <strong>Structured</strong>
+        </div>
+        <div class="chip chip-right">
+          <small>ANALYTICS</small>
+          <strong>Decision-ready</strong>
+        </div>
+      </div>
+      <div class="hero-footer">
+        <span>INKLOP / PROJECT 01</span>
+        <span>DATA → MODEL → REPORTING → DECISION</span>
+        <span>SCROLL TO REVIEW THE STORY</span>
+      </div>
+    </section>
+
+    <section class="ticker">
+      <div class="ticker-track">
+        <span>DATA INGESTION</span><b>✳</b><span>PYTHON FILTERING</span><b>✳</b><span>AWS S3</span><b>✳</b><span>AWS ATHENA</span><b>✳</b><span>POWER QUERY</span><b>✳</b><span>STAR SCHEMA</span><b>✳</b><span>DAX MEASURES</span><b>✳</b><span>EXECUTIVE DASHBOARDS</span><b>✳</b>
+        <span>DATA INGESTION</span><b>✳</b><span>PYTHON FILTERING</span><b>✳</b><span>AWS S3</span><b>✳</b><span>AWS ATHENA</span><b>✳</b><span>POWER QUERY</span><b>✳</b><span>STAR SCHEMA</span><b>✳</b><span>DAX MEASURES</span><b>✳</b><span>EXECUTIVE DASHBOARDS</span><b>✳</b>
+      </div>
+    </section>
+
+    <section id="overview" class="section section-light">
+      <div class="section-heading reveal">
+        <div>
+          <span class="section-index">01 — PROJECT OVERVIEW</span>
+          <h2>From fragmented records<br>to financial visibility.</h2>
+        </div>
+        <p class="section-intro">The project was built to solve a practical business problem: the company had operational activity, creator payments, campaign budgets and content metrics, but profitability and performance were not visible in one coherent analytical system.</p>
+      </div>
+
+      <div class="overview-grid">
+        <article class="panel panel-feature reveal">
+          <span class="card-kicker">INITIAL PROBLEM</span>
+          <h3>Three structural gaps were limiting control and scale.</h3>
+          <ul class="bullet-list">
+            <li><strong>Fragmented information.</strong> Campaign data, wallet balances, creator payments, post metrics and operating expenses lived across different sources.</li>
+            <li><strong>No real-time profitability view.</strong> GMV was visible, but EBITDA, net income, break-even and net burn were not structured in one analytical layer.</li>
+            <li><strong>Heavy manual work.</strong> Reporting required spreadsheet exports, manual merges and repeated checks for dates, currency fields and duplicated logic.</li>
+          </ul>
+        </article>
+
+        <article class="panel panel-stat reveal">
+          <span class="card-kicker">PROJECT GOAL</span>
+          <div class="big-index">01<span> / CONNECTED FLOW</span></div>
+          <h3>Build an auditable end-to-end BI architecture.</h3>
+          <p>Create a workflow capable of extracting operational data, storing it in the cloud, querying it with traceability, modeling it in Power BI and converting it into financial and operating indicators for management.</p>
+        </article>
+
+        <article class="panel panel-questions reveal">
+          <span class="card-kicker">QUESTIONS THE PROJECT NEEDED TO ANSWER</span>
+          <div class="question-stack">
+            <div><span>01</span> Which campaigns actually generate healthy margins?</div>
+            <div><span>02</span> Where is the operating break-even point?</div>
+            <div><span>03</span> How much value is the automated AI filtering process creating?</div>
+            <div><span>04</span> What retention is left after fees and creator payouts?</div>
+            <div><span>05</span> Which verticals support the business and which consume budget without enough return?</div>
+          </div>
+        </article>
+      </div>
+
+      <div class="principle-bar reveal">
+        <div class="principle-icon">⌁</div>
+        <p><strong>Design principle:</strong> the dashboard was not treated as the project itself. The real project was the whole path behind it — ingestion, cleaning, cloud storage, querying, modeling, calculation logic, validation and explanation.</p>
+      </div>
+    </section>
+
+    <section id="process" class="section section-dark">
+      <div class="section-heading reveal">
+        <div>
+          <span class="section-index">02 — STORY OF THE BUILD</span>
+          <h2>The workflow was built<br>stage by stage.</h2>
+        </div>
+        <p class="section-intro">This was not a one-click dashboard build. It involved decisions about what to extract, what to exclude, how to store the data, how to model relationships and how to define measures that management could trust.</p>
+      </div>
+
+      <div class="story-grid">
+        <article class="story-step reveal">
+          <div class="story-index">01</div>
+          <div>
+            <span class="story-kicker">SOURCE CONTEXT</span>
+            <h3>Start from the operational reality.</h3>
+            <p>The first step was to identify the real business entities behind the system: campaigns, brands, creator submissions, publication metrics, payment liquidations, balances and operating expenses. This clarified what had to be measured and how the data domains were connected.</p>
+          </div>
+        </article>
+
+        <article class="story-step reveal">
+          <div class="story-index">02</div>
+          <div>
+            <span class="story-kicker">INGESTION DESIGN</span>
+            <h3>Use Python and YAML to control extraction.</h3>
+            <p>The ingestion process was configured through YAML rules and executed with Python. That made it possible to whitelist the business-critical tables, keep the extraction auditable and avoid moving technical noise into the analytical pipeline.</p>
+            <div class="chip-row">
+              <span>campaign</span>
+              <span>submission_payments</span>
+              <span>post_metrics</span>
+              <span>balance_account</span>
+              <span>users</span>
+              <span>social_media</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="story-step reveal">
+          <div class="story-index">03</div>
+          <div>
+            <span class="story-kicker">CLOUD LAYER</span>
+            <h3>Land the prepared data in AWS.</h3>
+            <p>The prepared datasets were stored in Amazon S3 using Parquet format with Snappy compression. This created a cleaner and lighter cloud layer for downstream analytics, while keeping the process more scalable than a direct desktop-only workflow.</p>
+          </div>
+        </article>
+
+        <article class="story-step reveal">
+          <div class="story-index">04</div>
+          <div>
+            <span class="story-kicker">QUERY ACCESS</span>
+            <h3>Query the data with SQL through Athena.</h3>
+            <p>AWS Athena provided the serverless SQL layer. Sanitized views made it possible to consume structured datasets instead of raw dumps, while the Simba Athena ODBC connector served as the bridge for Power BI refresh and local consumption.</p>
+          </div>
+        </article>
+
+        <article class="story-step reveal">
+          <div class="story-index">05</div>
+          <div>
+            <span class="story-kicker">POWER QUERY & MODELING</span>
+            <h3>Clean, type and structure the model.</h3>
+            <p>Power Query handled currency typing, date standardization, null treatment, hybrid source integration and the preparation of a star schema with fact and dimension tables. That structure became the analytical backbone of the project.</p>
+          </div>
+        </article>
+
+        <article class="story-step reveal">
+          <div class="story-index">06</div>
+          <div>
+            <span class="story-kicker">DAX & REPORTING</span>
+            <h3>Turn business logic into measures.</h3>
+            <p>DAX measures translated the model into reporting logic: GMV, creator costs, retention, EBITDA, net income, operating surplus, break-even and approval metrics. The final result was a reporting suite with six active views and two additional roadmap views for investor-oriented analysis.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="summary-panel reveal">
+        <span class="summary-label">COMPLETE FLOW</span>
+        <div class="summary-flow">
+          <b>Jester</b><i>→</i><b>Python</b><i>→</i><b>YAML rules</b><i>→</i><b>AWS S3</b><i>→</i><b>Athena / SQL</b><i>→</i><b>Power Query</b><i>→</i><b>Power BI</b><i>→</i><b>DAX measures</b>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="section section-light">
+      <div class="section-heading reveal">
+        <div>
+          <span class="section-index">03 — ARCHITECTURE</span>
+          <h2>The architecture separated<br>data engineering from analysis.</h2>
+        </div>
+        <p class="section-intro">The system was designed in layers so that each tool solved a specific problem: ingestion control, storage, SQL access, transformation, semantic modeling and reporting.</p>
+      </div>
+
+      <div class="architecture-flow reveal">
+        <div class="flow-node">
+          <span class="flow-index">01 / SOURCE</span>
+          <div class="flow-icon">▥</div>
+          <h3>Production data</h3>
+          <p>Operational records: campaigns, creators, publications, balances and payments.</p>
+        </div>
+        <div class="flow-arrow">EXTRACT</div>
+        <div class="flow-node accent">
+          <span class="flow-index">02 / INGESTION</span>
+          <div class="flow-icon">⌘</div>
+          <h3>Python + YAML</h3>
+          <p>Whitelist-based extraction and filtering logic defined in versioned configuration files.</p>
+        </div>
+        <div class="flow-arrow">LOAD</div>
+        <div class="flow-node">
+          <span class="flow-index">03 / STORAGE</span>
+          <div class="flow-icon">☁</div>
+          <h3>AWS S3</h3>
+          <p><strong>inklop-bi</strong><br>Parquet · Snappy · append mode</p>
+        </div>
+        <div class="flow-arrow">QUERY</div>
+        <div class="flow-node accent">
+          <span class="flow-index">04 / ACCESS</span>
+          <div class="flow-icon">⌕</div>
+          <h3>Athena / SQL</h3>
+          <p>Serverless query layer with sanitized business views and ODBC access.</p>
+        </div>
+        <div class="flow-arrow">MODEL</div>
+        <div class="flow-node">
+          <span class="flow-index">05 / INSIGHT</span>
+          <div class="flow-icon">◫</div>
+          <h3>Power BI</h3>
+          <p>Power Query, star schema, DAX logic and final dashboard views.</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <article class="panel reveal">
+          <span class="card-kicker">PIPELINE CONFIGURATION</span>
+          <h3>Key technical decisions</h3>
+          <div class="metrics-grid compact">
+            <div><span>Destination</span><strong>Amazon S3</strong></div>
+            <div><span>Bucket</span><strong>inklop-bi</strong></div>
+            <div><span>Prefix</span><strong>raw/railway/</strong></div>
+            <div><span>Format</span><strong>Parquet</strong></div>
+            <div><span>Compression</span><strong>Snappy</strong></div>
+            <div><span>Sync mode</span><strong>Append</strong></div>
+          </div>
+          <p class="note">Credentials were handled through environment variables and are not exposed in this portfolio.</p>
+        </article>
+
+        <article class="panel reveal">
+          <span class="card-kicker">TROUBLESHOOTING</span>
+          <h3>Critical issue resolved during refresh</h3>
+          <p>A blocking error appeared while refreshing the Athena-connected tables: <strong>curlCode: 6 / Couldn't resolve host name</strong>. The issue was traced to a local DNS resolution problem rather than DAX or credential logic.</p>
+          <ul class="bullet-list compact-list">
+            <li>Ruled out measure logic and authentication as the root cause.</li>
+            <li>Checked VPN / proxy interference and network resolution.</li>
+            <li>Flushed DNS and reran the Power BI refresh successfully.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="dashboards" class="section section-light alt-surface">
+      <div class="section-heading reveal">
+        <div>
+          <span class="section-index">04 — DASHBOARD STORY</span>
+          <h2>Six views turned the model<br>into management reporting.</h2>
+        </div>
+        <p class="section-intro">The reporting layer was built to answer different management questions: top-level financial health, campaign quality, detailed execution, income statement logic, balance visibility and operating efficiency.</p>
+      </div>
+
+      <div class="dashboard-gallery">
+        <article class="dashboard-card reveal">
+          <div class="dashboard-copy">
+            <span class="card-kicker">VIEW 01 — EXECUTIVE / FOUNDERS</span>
+            <h3>Financial health and monetization at a glance.</h3>
+            <p>This view consolidated core indicators such as GMV, gross retention rate, gross INKLOP revenue, total budget charged and net creator payouts. It gave founders a quick reading of business volume and monetization quality.</p>
+            <ul class="mini-points">
+              <li>Top-line revenue and take-rate visibility</li>
+              <li>Campaign table for broad performance review</li>
+              <li>Relationship between budget execution and real views</li>
+            </ul>
+          </div>
+          <figure class="dashboard-shot">
+            <img src="assets/founders-pnl.webp" alt="Power BI executive founders dashboard showing financial health and monetization metrics" loading="lazy">
+            <figcaption>Executive / Founders — financial health, retention and campaign-level monetization.</figcaption>
+          </figure>
+        </article>
+
+        <article class="dashboard-card reverse reveal">
+          <div class="dashboard-copy">
+            <span class="card-kicker">VIEW 02 — CAMPAIGN PERFORMANCE</span>
+            <h3>Operational quality and content efficiency.</h3>
+            <p>This page focused on volume, approval quality and media efficiency. It brought together videos sent, approvals, rejections, total views, CPM and engagement, helping the team evaluate campaign execution quality.</p>
+            <ul class="mini-points">
+              <li>Approval pipeline by campaign</li>
+              <li>Scale vs. efficiency relationship</li>
+              <li>Rejected vs. approved content comparison</li>
+            </ul>
+          </div>
+          <figure class="dashboard-shot">
+            <img src="assets/campaign-performance.webp" alt="Power BI dashboard for general campaign performance showing views, CPM, approvals and rejections" loading="lazy">
+            <figcaption>Rendimiento General de Campañas — execution volume, approval rate and CPM efficiency.</figcaption>
+          </figure>
+        </article>
+
+        <article class="dashboard-card reveal">
+          <div class="dashboard-copy">
+            <span class="card-kicker">VIEW 03 — ESTADO DE RESULTADOS (ERI)</span>
+            <h3>Financial structure translated into an analytical statement.</h3>
+            <p>The ERI page modeled the business as a management income statement, from GMV and creator cost to gross margin, operating expenses, EBITDA, tax and net income. A waterfall and vertical analysis made the logic auditable.</p>
+            <ul class="mini-points">
+              <li>Waterfall view of value creation and cost absorption</li>
+              <li>Vertical analysis (% over GMV)</li>
+              <li>Automatic tax line based on modeled operating profit</li>
+            </ul>
+          </div>
+          <figure class="dashboard-shot">
+            <img src="assets/eri-view.webp" alt="Power BI income statement dashboard with waterfall chart and ERI table" loading="lazy">
+            <figcaption>Estado de Resultados Integrales — analytical P&L with waterfall and margin structure.</figcaption>
+          </figure>
+        </article>
+
+        <article class="dashboard-card reverse reveal">
+          <div class="dashboard-copy">
+            <span class="card-kicker">VIEW 04 — OPERATING EFFICIENCY</span>
+            <h3>Break-even, safety margin and operating surplus.</h3>
+            <p>This view connected operating expenses with profitability. It highlighted break-even GMV, operational coverage, margin of safety, operating surplus and the composition of cost subcategories such as tools, subscriptions, automation and API consumption.</p>
+            <ul class="mini-points">
+              <li>Break-even analysis</li>
+              <li>Expense composition by subcategory</li>
+              <li>EBITDA margin gauge against a defined target</li>
+            </ul>
+          </div>
+          <figure class="dashboard-shot">
+            <img src="assets/efficiency-view.webp" alt="Power BI operational efficiency dashboard with break-even, margin of safety and expense donut charts" loading="lazy">
+            <figcaption>Eficiencia Operativa & Equilibrio — operating control and sustainability indicators.</figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-light">
+      <div class="section-heading reveal">
+        <div>
+          <span class="section-index">05 — SELECTED METRICS</span>
+          <h2>Examples of what the report<br>made visible.</h2>
+        </div>
+        <p class="section-intro">The final reporting layer exposed business volume, monetization, profitability and operational efficiency in a way that could be reviewed quickly and then audited in detail.</p>
+      </div>
+      <div class="metrics-showcase">
+        <article class="metric-card reveal"><span>GMV</span><strong>$13,153</strong><p>Top-line business volume shown in the executive view.</p></article>
+        <article class="metric-card reveal"><span>Gross retention rate</span><strong>26.50%</strong><p>Retention indicator shown in the founders page.</p></article>
+        <article class="metric-card reveal"><span>Videos approved</span><strong>336</strong><p>Approved pieces in the campaign performance page.</p></article>
+        <article class="metric-card reveal"><span>Total views</span><strong>6,547,753</strong><p>Aggregated content reach visible in the campaign view.</p></article>
+        <article class="metric-card reveal"><span>EBITDA</span><strong>$2,577.59</strong><p>Operating profit shown in the ERI page of the supplied report.</p></article>
+        <article class="metric-card reveal"><span>Net income</span><strong>$1,817.20</strong><p>Bottom-line result after taxes in the ERI screenshot.</p></article>
+        <article class="metric-card reveal"><span>Break-even GMV</span><strong>$4,616.17</strong><p>Required GMV threshold shown in the operating efficiency page.</p></article>
+        <article class="metric-card reveal"><span>Operating surplus</span><strong>+$2,481.14</strong><p>Net burn / surplus indicator from the efficiency view.</p></article>
+      </div>
+    </section>
+
+    <section id="model" class="section section-dark">
+      <div class="section-heading reveal">
+        <div>
+          <span class="section-index">06 — ANALYTICAL MODEL</span>
+          <h2>Model the business.<br>Then define the measures.</h2>
+        </div>
+        <p class="section-intro">The Power BI model organized the business into dimensions and facts so that filters could travel consistently across time, campaigns, creators, publications, payments and operating costs.</p>
+      </div>
+
+      <div class="model-grid">
+        <article class="panel dark-panel reveal">
+          <div class="panel-head-split">
+            <div>
+              <span class="card-kicker">MODEL STRUCTURE</span>
+              <h3>Star schema with 14 tables</h3>
+            </div>
+            <div class="status-pill small-pill"><i></i> FACTS + DIMENSIONS</div>
+          </div>
+          <figure class="model-shot">
+            <img src="assets/model-relationships.webp" alt="Power BI data model relationship diagram with dimensions and fact tables" loading="lazy">
+            <figcaption>Relationship diagram used as the analytical backbone of the reporting solution.</figcaption>
+          </figure>
+        </article>
+
+        <article class="panel dark-panel reveal">
+          <span class="card-kicker">TABLE INVENTORY</span>
+          <h3>What the model connected</h3>
+          <div class="model-domains">
+            <div><span>FACT</span><b>Fact-Billeteras y Saldos</b><small>Client balances and budget loads</small></div>
+            <div><span>FACT</span><b>Fact-Entregas de Contenido</b><small>Submissions, approvals and rejections</small></div>
+            <div><span>FACT</span><b>Fact-Gastos_Operativos</b><small>Operating expenses by category and subcategory</small></div>
+            <div><span>FACT</span><b>Fact-Liquidaciones y Pagos</b><small>GMV, fees and creator payments</small></div>
+            <div><span>FACT</span><b>Fact-Métricas de Publicaciones</b><small>Views, likes, shares, comments and bookmarks</small></div>
+            <div><span>DIM</span><b>Dim_Date</b><small>Time intelligence layer</small></div>
+            <div><span>DIM</span><b>Dim_Estructura_ERI</b><small>Income statement structure</small></div>
+            <div><span>DIM</span><b>Dim_Campañas / Marcas / Creadores</b><small>Business context entities</small></div>
+            <div><span>DIM</span><b>Dim_Publicaciones / Redes / Rubros</b><small>Publication and category context</small></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="measures" class="section section-light">
+      <div class="section-heading reveal">
+        <div>
+          <span class="section-index">07 — DAX MEASURES</span>
+          <h2>Business logic was written<br>as reusable calculations.</h2>
+        </div>
+        <p class="section-intro">A dedicated measures table centralized the financial and operational logic. The examples below show how the model transformed raw activity into management indicators.</p>
+      </div>
+
+      <div class="code-area reveal">
+        <div class="code-topline">
+          <div>
+            <span class="card-kicker">MEASURE EXAMPLES</span>
+            <h3>Explore selected DAX logic</h3>
+          </div>
+          <span class="code-note">Select a tab to inspect the measure</span>
+        </div>
+
+        <div class="tab-row" role="tablist" aria-label="DAX measure examples">
+          <button class="code-tab active" data-code="gmv" role="tab" aria-selected="true">GMV acumulado</button>
+          <button class="code-tab" data-code="burn" role="tab" aria-selected="false">Net burn</button>
+          <button class="code-tab" data-code="like" role="tab" aria-selected="false">Like rate</button>
+          <button class="code-tab" data-code="eri" role="tab" aria-selected="false">ERI waterfall</button>
+          <button class="code-tab" data-code="ebitda" role="tab" aria-selected="false">EBITDA</button>
+        </div>
+
+        <div class="code-window">
+          <div class="code-window-head">
+            <div class="dots"><i></i><i></i><i></i><span>_Medidas.dax</span></div>
+            <button id="copy-code" class="copy-button">COPY CODE ↗</button>
+          </div>
+          <pre><code id="code-display"></code></pre>
+          <p id="code-description" class="code-description"></p>
+        </div>
+
+        <div class="measure-grid">
+          <article class="panel reveal">
+            <span class="card-kicker">FINANCIAL METRICS</span>
+            <h3>Examples of modeled outputs</h3>
+            <div class="chip-row soft-row">
+              <span>GMV</span>
+              <span>Ingreso Bruto Inklop</span>
+              <span>Pagos Netos</span>
+              <span>EBITDA</span>
+              <span>Utilidad Neta</span>
+              <span>Break-Even</span>
+              <span>Net Burn</span>
+            </div>
+          </article>
+
+          <article class="panel reveal">
+            <span class="card-kicker">QUALITY ASSURANCE</span>
+            <h3>Coherence checks mattered</h3>
+            <p>A discrepancy between the ERI page and the efficiency page initially appeared because the date slicer was not aligned. Once the same period was applied, both pages matched on EBITDA, expenses and margin values. This validation step was essential before presenting the results as a reliable management view.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light alt-surface">
+      <div class="section-heading reveal">
+        <div>
+          <span class="section-index">08 — WHAT THIS PROJECT SHOWS</span>
+          <h2>This was more than a dashboard.<br>It was a full analytical system.</h2>
+        </div>
+        <p class="section-intro">The work combined data thinking, process design and business interpretation. The value was not only in the visuals, but in building a workflow that could explain where the numbers came from and how they should be read.</p>
+      </div>
+
+      <div class="closing-grid reveal">
+        <div class="closing-card">
+          <h3>Core contribution</h3>
+          <p>Designed and documented a full path from operational data to decision-ready reporting, connecting ingestion, cloud storage, SQL access, data modeling and financial interpretation.</p>
+        </div>
+        <div class="closing-card">
+          <h3>Business impact</h3>
+          <p>Improved visibility over campaign economics, creator payments, operating expense structure, break-even logic and management-level financial performance.</p>
+        </div>
+        <div class="closing-card">
+          <h3>Next roadmap views</h3>
+          <p>Two additional analytical directions were prepared conceptually: AI verification ROI and Unit Economics / Marketplace Liquidity for investor-facing analysis.</p>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <a href="#top" class="brand">
+          <span class="brand-mark">I</span>
+          <span class="brand-text">INKLOP <span>/ PROJECT 01</span></span>
+        </a>
+        <span>END-TO-END FINANCIAL BUSINESS INTELLIGENCE ARCHITECTURE</span>
+        <a href="#top" class="back-link">BACK TO TOP ↑</a>
+      </footer>
+      <p class="disclaimer">Portfolio case study based on project documentation and report screenshots supplied by the author. The dashboard values shown here are reproduced from those materials and are not presented as a live production connection. Exact relationships, connector settings and refresh orchestration should be validated against the deployed environment before technical publication.</p>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close image">×</button>
+    <img id="lightboxImage" alt="Expanded project screenshot" />
+    <p id="lightboxCaption"></p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
