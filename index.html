@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="INKLOP — End-to-End Financial Business Intelligence Architecture. Data engineering, cloud infrastructure and financial analytics case study." />
+  <meta name="theme-color" content="#0b1427" />
+  <title>End-to-End Financial Business Intelligence Architecture | INKLOP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="INKLOP project home">
+      <span class="brand-mark">I</span>
+      <span>INKLOP <span class="brand-muted">/ PROJECT 01</span></span>
+    </a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#overview">Overview</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#analytics">Analytics</a>
+      <a href="#engineering">Engineering</a>
+    </nav>
+    <span class="header-status"><i></i> CASE STUDY</span>
+  </header>
+
+  <main id="top">
+    <section class="hero section-shell">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> FINANCIAL TECHNOLOGY <b>·</b> BUSINESS INTELLIGENCE</div>
+        <h1>End-to-End Financial<br><span>Business Intelligence</span><br>Architecture<span class="period">.</span></h1>
+        <p class="hero-subtitle">A data-to-decision architecture developed at INKLOP, connecting operational data, cloud storage and financial analytics.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#overview">Explore the project <span>↘</span></a>
+          <a class="text-link" href="#architecture">View system architecture <span>→</span></a>
+        </div>
+        <div class="hero-meta">
+          <div><span class="meta-label">PROJECT DOMAIN</span><strong>Financial BI & Data Engineering</strong></div>
+          <div><span class="meta-label">ORGANIZATION</span><strong>INKLOP</strong></div>
+          <div><span class="meta-label">DELIVERABLE</span><strong>Analytics architecture</strong></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Animated 3D data network visualization">
+        <div class="visual-orbit orbit-one"></div>
+        <div class="visual-orbit orbit-two"></div>
+        <div class="visual-glow"></div>
+        <canvas id="hero-canvas"></canvas>
+        <div class="visual-label label-top"><span class="pulse-dot"></span> DATA FLOW / ACTIVE MODEL</div>
+        <div class="visual-label label-bottom">POSTGRESQL <span>→</span> AWS S3 <span>→</span> POWER BI</div>
+        <div class="floating-chip chip-a"><span class="chip-icon">↗</span><span><small>DATA LAYER</small><b>Structured</b></span></div>
+        <div class="floating-chip chip-b"><span class="chip-icon">◈</span><span><small>ANALYTICS</small><b>Decision-ready</b></span></div>
+      </div>
+      <div class="hero-bottom-line"><span>01 / 04</span><span>SCROLL TO EXPLORE</span><span>PERU · INKLOP</span></div>
+    </section>
+
+    <section class="ticker" aria-label="Project capabilities">
+      <div class="ticker-track">
+        <span>DATA ENGINEERING</span><b>✳</b><span>CLOUD INFRASTRUCTURE</span><b>✳</b><span>FINANCIAL ANALYTICS</span><b>✳</b><span>POWER BI</span><b>✳</b><span>ETL PIPELINES</span><b>✳</b>
+        <span>DATA ENGINEERING</span><b>✳</b><span>CLOUD INFRASTRUCTURE</span><b>✳</b><span>FINANCIAL ANALYTICS</span><b>✳</b><span>POWER BI</span><b>✳</b><span>ETL PIPELINES</span><b>✳</b>
+      </div>
+    </section>
+
+    <section id="overview" class="section section-light">
+      <div class="section-heading reveal">
+        <div><span class="section-index">01 — PROJECT OVERVIEW</span><h2>From operational data<br>to financial intelligence.</h2></div>
+        <p class="section-intro">The project brought together data engineering and business intelligence to organize INKLOP's campaign, creator, payment and content-performance information into a financial and operational view.</p>
+      </div>
+      <div class="overview-grid">
+        <article class="overview-card overview-main reveal">
+          <span class="card-kicker">BUSINESS CONTEXT</span>
+          <h3>One analytical view of a multi-sided creator business.</h3>
+          <p>INKLOP operates across brands, campaigns, creators, content submissions, social performance and payments. The analytical challenge was to connect these operational domains and make their financial relationships easier to inspect.</p>
+          <div class="tag-row"><span>Campaign economics</span><span>Creator payments</span><span>Content performance</span><span>Operating costs</span></div>
+        </article>
+        <article class="overview-card reveal">
+          <span class="card-kicker">SOLUTION APPROACH</span>
+          <div class="big-number">01<span> / SYSTEM</span></div>
+          <h3>Integrated data workflow</h3>
+          <p>A PostgreSQL-to-S3 pipeline configuration, a structured analytical model and a Power BI reporting layer.</p>
+        </article>
+        <article class="overview-card reveal">
+          <span class="card-kicker">ANALYTICAL FOCUS</span>
+          <div class="focus-list">
+            <div><span>01</span> Revenue & GMV</div>
+            <div><span>02</span> Creator payments</div>
+            <div><span>03</span> Retention & engagement</div>
+            <div><span>04</span> Operating costs & ERI</div>
+          </div>
+        </article>
+      </div>
+      <div class="principle-strip reveal">
+        <div class="principle-symbol">⌁</div>
+        <p><strong>Design principle</strong> — Connect the operational reality of the business with financial measures that support monitoring, analysis and better decisions.</p>
+      </div>
+    </section>
+
+    <section id="architecture" class="section section-dark">
+      <div class="section-heading reveal">
+        <div><span class="section-index">02 — DATA & CLOUD ARCHITECTURE</span><h2>A pipeline designed<br>for traceability.</h2></div>
+        <p class="section-intro">The documented ingestion configuration extracts selected tables from Railway PostgreSQL and lands them in an AWS S3 data-lake prefix in Parquet format with Snappy compression.</p>
+      </div>
+      <div class="pipeline reveal">
+        <div class="pipeline-node">
+          <div class="node-icon db-icon">▤</div><span class="node-step">SOURCE / 01</span><h3>Railway</h3><p>PostgreSQL database</p><small>Structured operational tables</small>
+        </div>
+        <div class="pipeline-connector"><span>EXTRACT</span><i></i></div>
+        <div class="pipeline-node pipeline-node-highlight">
+          <div class="node-icon etl-icon">⌘</div><span class="node-step">PROCESS / 02</span><h3>ETL layer</h3><p>Python · SQL</p><small>Selected tables & sync logic</small>
+        </div>
+        <div class="pipeline-connector"><span>LOAD</span><i></i></div>
+        <div class="pipeline-node">
+          <div class="node-icon cloud-icon">☁</div><span class="node-step">STORAGE / 03</span><h3>AWS S3</h3><p>inklop-bi</p><small>raw/railway/ · Parquet · Snappy</small>
+        </div>
+        <div class="pipeline-connector"><span>ANALYZE</span><i></i></div>
+        <div class="pipeline-node">
+          <div class="node-icon bi-icon">▥</div><span class="node-step">INSIGHT / 04</span><h3>Power BI</h3><p>Semantic model</p><small>Financial & operational reporting</small>
+        </div>
+      </div>
+      <div class="architecture-details">
+        <article class="detail-panel reveal">
+          <div class="detail-top"><span class="card-kicker">PIPELINE CONFIGURATION</span><span class="status-pill"><i></i> DOCUMENTED</span></div>
+          <h3>PostgreSQL → S3</h3>
+          <p>Configuration highlights from the pipeline specification.</p>
+          <div class="config-grid">
+            <div><small>DESTINATION</small><b>Amazon S3</b></div>
+            <div><small>BUCKET</small><b>inklop-bi</b></div>
+            <div><small>FORMAT</small><b>Parquet</b></div>
+            <div><small>COMPRESSION</small><b>Snappy</b></div>
+            <div><small>SYNC MODE</small><b>Append</b></div>
+            <div><small>DATA PREFIX</small><b>raw/railway/</b></div>
+          </div>
+        </article>
+        <article class="detail-panel reveal">
+          <span class="card-kicker">DATA GOVERNANCE</span>
+          <h3>Table selection & sync strategy</h3>
+          <p>The YAML configuration defines a validated whitelist of source tables, primary keys and incremental cursor fields where applicable.</p>
+          <div class="table-chips"><span>business</span><span>campaign</span><span>submission</span><span>submission_payments</span><span>post</span><span>post_metrics</span><span>social_media</span><span>users</span><span>balance_account</span><span>campaign_category</span></div>
+          <p class="micro-note">Credentials are referenced through environment variables; secrets are not exposed in this portfolio.</p>
+        </article>
+      </div>
+      <div class="architecture-note reveal"><span>i</span><p><strong>Architecture note:</strong> the pipeline specification documents the PostgreSQL-to-S3 ingestion path. Power BI is presented as the analytical layer shown in the project materials; the exact connection and refresh orchestration should be confirmed against the deployed environment.</p></div>
+    </section>
+
+    <section id="analytics" class="section section-light">
+      <div class="section-heading reveal">
+        <div><span class="section-index">03 — FINANCIAL INTELLIGENCE</span><h2>Turn business activity<br>into measurable signals.</h2></div>
+        <p class="section-intro">The Power BI report combines financial indicators, campaign-level results, creator categories and the relationship between executed budget and real views.</p>
+      </div>
+      <div class="dashboard-frame reveal">
+        <div class="dashboard-topbar"><div><span class="dashboard-dot"></span><b>INKLOP</b><span>/ FINANCIAL PERFORMANCE</span></div><span class="snapshot-label">REFERENCE SNAPSHOT · USER-SUPPLIED REPORT</span></div>
+        <div class="kpi-grid">
+          <article class="kpi-card"><span>GMV</span><strong data-count="13153">$13,153</strong><small>Gross merchandise value</small><div class="kpi-spark">↗</div></article>
+          <article class="kpi-card"><span>GROSS INKLOP REVENUE</span><strong data-count="3485.70">$3,485.70</strong><small>Revenue shown in report</small><div class="kpi-spark">↗</div></article>
+          <article class="kpi-card"><span>GROSS RETENTION RATE</span><strong>26.50%</strong><small>Rate shown in report</small><div class="kpi-spark">◌</div></article>
+          <article class="kpi-card"><span>TOTAL BUDGET CHARGED</span><strong>$26,485.80</strong><small>Budget shown in report</small><div class="kpi-spark">▤</div></article>
+        </div>
+        <div class="dashboard-charts">
+          <article class="chart-panel chart-wide"><div class="chart-title"><div><span>01 / REVENUE PERFORMANCE</span><h3>GMV & gross revenue</h3></div><span class="chart-unit">USD · monthly</span></div><div class="chart-wrap"><canvas id="revenueChart"></canvas></div></article>
+          <article class="chart-panel"><div class="chart-title"><div><span>02 / CREATOR MIX</span><h3>Creators by category</h3></div></div><div class="chart-wrap chart-doughnut"><canvas id="creatorChart"></canvas></div><div class="chart-legend"><span><i class="legend-blue"></i>Foodie</span><span><i class="legend-purple"></i>Lifestyle</span><span><i class="legend-cyan"></i>Diffusion</span><span><i class="legend-grey"></i>Other categories</span></div></article>
+        </div>
+        <div class="dashboard-footer"><span>POWER BI · FINANCIAL & OPERATIONAL REPORTING</span><span>Values reproduced from the supplied dashboard screenshot; not a live data connection.</span></div>
+      </div>
+      <div class="analytics-bottom-grid">
+        <article class="metric-explainer reveal"><span class="card-kicker">FINANCIAL LENS</span><h3>From GMV to operating performance.</h3><p>The report includes measures for revenue, creator payouts, Stripe fees, sales and prospecting costs, technology expenses and an ERI-style waterfall.</p></article>
+        <article class="metric-explainer reveal"><span class="card-kicker">OPERATIONAL LENS</span><h3>Campaign and creator performance.</h3><p>Campaign filters and category breakdowns help inspect budget, views, creator mix, engagement and retention across the reporting period.</p></article>
+      </div>
+    </section>
+
+    <section id="engineering" class="section section-dark">
+      <div class="section-heading reveal">
+        <div><span class="section-index">04 — ENGINEERING & ANALYTICAL MODEL</span><h2>Model the business.<br>Define the measures.</h2></div>
+        <p class="section-intro">The Power BI model organizes operational facts and dimensions, while DAX measures translate the underlying data into cumulative, engagement and financial indicators.</p>
+      </div>
+      <div class="model-layout">
+        <article class="model-card reveal">
+          <div class="model-card-head"><span class="card-kicker">POWER BI / MODEL STRUCTURE</span><span class="model-count">FACTS + DIMENSIONS</span></div>
+          <div class="model-visual">
+            <div class="model-center"><span>MODEL</span><b>INKLOP<br>BI</b><small>ANALYTICAL LAYER</small></div>
+            <div class="model-orbit orbit-a"></div><div class="model-orbit orbit-b"></div>
+            <div class="model-pill pill-1">Dim_Date</div><div class="model-pill pill-2">Dim_Campañas</div><div class="model-pill pill-3">Dim_Creadores</div><div class="model-pill pill-4">Fact_Métricas</div><div class="model-pill pill-5">Fact_Pagos</div><div class="model-pill pill-6">Fact_Gastos</div><div class="model-pill pill-7">Dim_Marcas</div><div class="model-pill pill-8">Dim_Publicaciones</div>
+          </div>
+          <p class="model-caption">Conceptual visualization based on the supplied Power BI model screenshot. It is not a replacement for the original model diagram.</p>
+        </article>
+        <article class="model-card model-list-card reveal">
+          <span class="card-kicker">MODEL DOMAINS</span>
+          <h3>Business entities connected to analysis.</h3>
+          <div class="domain-list">
+            <div><span>01</span><b>Campaigns & brands</b><small>Campaigns, categories, client brands</small></div>
+            <div><span>02</span><b>Creators & social accounts</b><small>Creators, users, connected platforms</small></div>
+            <div><span>03</span><b>Content & performance</b><small>Posts, submissions, views and engagement</small></div>
+            <div><span>04</span><b>Payments & finance</b><small>Creator payments, balances and expenses</small></div>
+            <div><span>05</span><b>Reporting structures</b><small>Date dimension, ERI structure and operational funnel</small></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="code-section reveal">
+        <div class="code-section-heading"><div><span class="section-index">DAX / MEASURE LIBRARY</span><h3>Business logic, made inspectable.</h3></div><span class="code-note">SELECT A MEASURE TO EXPLORE</span></div>
+        <div class="code-tabs" role="tablist" aria-label="DAX measures">
+          <button class="code-tab active" data-code="gmv" role="tab" aria-selected="true">GMV acumulado</button>
+          <button class="code-tab" data-code="burn" role="tab" aria-selected="false">Net burn</button>
+          <button class="code-tab" data-code="like" role="tab" aria-selected="false">Like rate</button>
+          <button class="code-tab" data-code="eri" role="tab" aria-selected="false">ERI waterfall</button>
+          <button class="code-tab" data-code="ebitda" role="tab" aria-selected="false">EBITDA</button>
+        </div>
+        <div class="code-window">
+          <div class="code-window-top"><div><i></i><i></i><i></i><span>measures.dax</span></div><button id="copy-code" class="copy-button">COPY CODE ↗</button></div>
+          <pre><code id="code-display"></code></pre>
+          <div class="code-description" id="code-description">Cumulative GMV up to the maximum date in the current selection.</div>
+        </div>
+      </div>
+
+      <div class="tech-stack reveal">
+        <div><span class="section-index">TECHNOLOGY STACK</span><h3>Tools used across the project.</h3></div>
+        <div class="tech-grid">
+          <div class="tech-item"><span class="tech-symbol">PBI</span><b>Power BI</b><small>Analytics & reporting</small></div>
+          <div class="tech-item"><span class="tech-symbol">Py</span><b>Python</b><small>Data workflows</small></div>
+          <div class="tech-item"><span class="tech-symbol">SQL</span><b>SQL</b><small>Data querying</small></div>
+          <div class="tech-item"><span class="tech-symbol">AWS</span><b>Amazon S3</b><small>Cloud storage</small></div>
+          <div class="tech-item"><span class="tech-symbol">PG</span><b>PostgreSQL</b><small>Source database</small></div>
+          <div class="tech-item"><span class="tech-symbol">GH</span><b>GitHub</b><small>Version control</small></div>
+          <div class="tech-item"><span class="tech-symbol">@</span><b>Gmail</b><small>Work environment</small></div>
+          <div class="tech-item"><span class="tech-symbol">ETL</span><b>ETL</b><small>Data integration</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light closing-section">
+      <div class="closing-card reveal">
+        <div class="closing-orb"></div>
+        <span class="section-index">PROJECT 01 / INKLOP</span>
+        <h2>Engineering the path<br>from data to decisions.</h2>
+        <p>This case study documents the business context, data pipeline configuration, analytical model and financial reporting logic developed for INKLOP.</p>
+        <div class="closing-tags"><span>DATA ENGINEERING</span><span>CLOUD</span><span>FINANCIAL BI</span></div>
+      </div>
+      <footer class="site-footer">
+        <a class="brand" href="#top"><span class="brand-mark">I</span><span>INKLOP <span class="brand-muted">/ PROJECT 01</span></span></a>
+        <span>END-TO-END FINANCIAL BUSINESS INTELLIGENCE ARCHITECTURE</span>
+        <a href="#top">BACK TO TOP ↑</a>
+      </footer>
+      <p class="disclaimer">Portfolio case study based on project materials supplied by the author. Metrics are reproduced from a report screenshot and are not presented as live or independently audited figures. Internal credentials and personal data are intentionally excluded.</p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
